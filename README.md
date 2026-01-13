@@ -1,69 +1,134 @@
-Assignment Submission
+# Deceptive Review Detection
 
-This repository contains my completed assignment submission covering Parts 1 through 4.
-The work demonstrates analysis, implementation, adaptability, and practical decision-making under given constraints.
+## Project Overview
 
-Repository Structure
+This project detects **semantic contradictions** in product reviews. By combining **sentiment analysis** and **semantic embeddings**, it identifies contradictory statements within a single review. This can help spot conflicting or potentially deceptive information in reviews.
+
+Key features:
+
+- Sentence tokenization using **NLTK**  
+- Sentiment analysis with **VADER**  
+- Semantic embeddings via **Sentence Transformers**  
+- Contradiction detection using **cosine similarity** and polarity comparison  
+- Evaluation with accuracy, precision, recall, and F1-score  
+
+---
+
+## Folder & File Structure
+
+```
 assignment-submission/
 │
-├── README.md
-│
 ├── Part-1/
-│   └── Part-1-Documentation.pdf
+│   └── Part 1 - NLP Pipeline Design.pdf
 │
 ├── Part-2/
-│   ├── dataset.txt
-│   ├── semantic_detector.py
-│   └── explanation.pdf
+│   ├── dataset.txt                  # JSON dataset of sample reviews
+│   ├── semantic_detector.py         # Python script to detect contradictions
+│   └── explanation.md               # Explanation of Part-2 implementation
 │
 ├── Part-3/
-│   └── Part-3-Analysis.pdf
+│   └── Part 3 – No Label Psychological Manipulation Detection.pdf
 │
 ├── Part-4/
-│   └── Adaptability-and-Task-Completion.pdf
+│   └── Part 4 - System Design and Edge Cases.pdf
+│
+└── README.md                        # This file
+```
 
-Part Overview
-Part 1 – Analysis & Understanding
+---
 
-Contains documentation outlining the problem understanding, assumptions, and approach.
+## Installation
 
-Part 2 – Implementation
+1. Clone the repository:
 
-Includes a Python-based semantic detection implementation:
+```bash
+git clone https://github.com/Deathbot545/Deceptive-Review-Detection.git
+```
 
-dataset.txt: Input data
+2. Navigate to the project folder:
 
-semantic_detector.py: Processing and detection logic
-
-Explanation document describing the approach and execution
-
-Part 3 – Evaluation & Reasoning
-
-Provides analysis of decisions, trade-offs, and outcomes.
-
-Part 4 – Adaptability
-
-Highlights task completion, adaptability to requirements, and execution under constraints.
-
-Running the Part 2 Implementation
-Prerequisites
-
-Python 3.x installed
-
-Command-line access
-
-Steps
+```bash
 cd assignment-submission/Part-2
+```
+
+3. Create a Python virtual environment (optional but recommended):
+
+```bash
+python -m venv venv
+```
+
+4. Activate the virtual environment:
+
+- **Windows:**
+```bash
+venv\Scripts\activate
+```
+
+- **macOS/Linux:**
+```bash
+source venv/bin/activate
+```
+
+5. Install required Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+6. Download NLTK resources:
+
+```python
+import nltk
+nltk.download('punkt')
+nltk.download('vader_lexicon')
+```
+
+---
+
+## Run Locally
+
+1. Make sure you are in the **Part-2** directory:
+
+```bash
+cd assignment-submission/Part-2
+```
+
+2. Run the semantic contradiction detector:
+
+```bash
 python semantic_detector.py
+```
 
-Notes
+3. You will see output for each review, including:
 
-All documentation is provided in PDF format for easy review
+- Sentence-level contradictions  
+- Evaluation metrics (accuracy, precision, recall, F1-score)  
 
-Folder structure is kept minimal and intentional
+---
 
-No additional assets or diagrams were required for this submission
+## Explanation of Files
 
-Final Remarks
+| File | Description |
+|------|-------------|
+| `dataset.txt` | JSON file containing sample reviews with `id`, `text`, `has_contradiction`, and `contradiction_spans` |
+| `semantic_detector.py` | Main Python script performing tokenization, embeddings, sentiment analysis, and contradiction detection |
+| `explanation.md` | Detailed explanation of Part-2 methodology and design decisions |
+| PDFs in other parts | Design documents, system analysis, and edge case explanations |
 
-This submission reflects my ability to analyze requirements, implement working solutions, adapt to evolving constraints, and present work clearly and professionally.
+---
+
+## Important Notes
+
+- Ensure `dataset.txt` is valid JSON before running.  
+- Tested on **Windows 11** with **Python 3.12**.  
+- The system outputs results directly to the console.  
+- No additional assets are required to run the Python script.  
+
+---
+
+## Acknowledgements
+
+- [NLTK](https://www.nltk.org/) – Tokenization and sentiment analysis  
+- [Sentence Transformers](https://www.sbert.net/) – Semantic embeddings  
+- [Scikit-learn](https://scikit-learn.org/) – Cosine similarity and metrics  
